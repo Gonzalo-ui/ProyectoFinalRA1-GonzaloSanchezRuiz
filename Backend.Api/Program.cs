@@ -1,15 +1,14 @@
-﻿using Backend.Api.Repositories;
-using Backend.Core;
+﻿using Backend.Core;
+using Backend.Api.Repositories;
+using Backend.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi;
 using Microsoft.OpenApi.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Configurar JWT
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "default_secret_key";
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "tu_super_clave_secreta_muy_larga_para_jwt_debe_tener_al_menos_32_caracteres";
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -28,7 +27,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// 2. Configurar Swagger para meter el Token
+// AQUÍ ESTÁ EL CABLE NUEVO QUE CONECTA CON OLLAMA:
+builder.Services.AddHttpClient<OllamaService>();
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -58,7 +59,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// 3. Activar Autenticación
 app.UseAuthentication();
 app.UseAuthorization();
 
