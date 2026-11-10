@@ -1,0 +1,56 @@
+[
+  {
+    "Id": 1,
+    "Marca": "Samsung",
+    "Modelo": "Galaxy S24 Ultra",
+    "Precio": 1350.00,
+    "Stock": 15,
+    "SistemaOperativo": "Android",
+    "Activo": true
+  },
+  {
+    "Id": 2,
+    "Marca": "Apple",
+    "Modelo": "iPhone 15 Pro Max",
+    "Precio": 1450.00,
+    "Stock": 10,
+    "SistemaOperativo": "iOS",
+    "Activo": true
+  },
+  {
+    "Id": 3,
+    "Marca": "Google",
+    "Modelo": "Pixel 8 Pro",
+    "Precio": 1099.00,
+    "Stock": 20,
+    "SistemaOperativo": "Android",
+    "Activo": true
+  },
+  {
+    "Id": 4,
+    "Marca": "Xiaomi",
+    "Modelo": "14 Ultra",
+    "Precio": 1499.00,
+    "Stock": 5,
+    "SistemaOperativo": "Android",
+    "Activo": true
+  },
+  {
+    "Id": 5,
+    "Marca": "OnePlus",
+    "Modelo": "12",
+    "Precio": 949.00,
+    "Stock": 30,
+    "SistemaOperativo": "Android",
+    "Activo": true
+  },
+  {
+    "Id": 6,
+    "Marca": "Nothing",
+    "Modelo": "Phone 2",
+    "Precio": 699.00,
+    "Stock": 25,
+    "SistemaOperativo": "Android",
+    "Activo": true
+  }
+]

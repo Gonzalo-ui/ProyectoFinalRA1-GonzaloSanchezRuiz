@@ -1,0 +1,7 @@
+Id,Marca,Modelo,Precio,Stock,SistemaOperativo,Activo
+1,Samsung,Galaxy S24 Ultra,1350.00,15,Android,True
+2,Apple,iPhone 15 Pro Max,1450.00,10,iOS,True
+3,Google,Pixel 8 Pro,1099.00,20,Android,True
+4,Xiaomi,14 Ultra,1499.00,5,Android,True
+5,OnePlus,12,949.00,30,Android,True
+6,Nothing,Phone 2,699.00,25,Android,True

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Backend.Api/Backend.Api.csproj" />
+  <Project Path="Backend.Core/Backend.Core.csproj" />
+</Solution>
