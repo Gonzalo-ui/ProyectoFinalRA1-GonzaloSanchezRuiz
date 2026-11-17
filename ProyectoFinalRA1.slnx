@@ -2,4 +2,6 @@
   <Project Path="Backend.Api/Backend.Api.csproj" />
   <Project Path="Backend.Console/Backend.Console/Backend.Console.csproj" />
   <Project Path="Backend.Core/Backend.Core.csproj" />
+  <Project Path="Backend.Maui/Backend.Maui.csproj" Id="994e1f30-78b2-4815-a31a-6680d3d28dc6" />
+  <Project Path="Backend.Wpf/Backend.Wpf.csproj" Id="f919d8cd-7444-480b-adfc-811f2c601405" />
 </Solution>

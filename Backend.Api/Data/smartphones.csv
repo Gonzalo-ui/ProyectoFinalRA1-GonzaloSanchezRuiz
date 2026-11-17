@@ -1,7 +1,26 @@
-Id,Marca,Modelo,Precio,Stock,SistemaOperativo,Activo
-1,Samsung,Galaxy S24 Ultra,1350.00,15,Android,True
-2,Apple,iPhone 15 Pro Max,1450.00,10,iOS,True
-3,Google,Pixel 8 Pro,1099.00,20,Android,True
-4,Xiaomi,14 Ultra,1499.00,5,Android,True
-5,OnePlus,12,949.00,30,Android,True
-6,Nothing,Phone 2,699.00,25,Android,True
+Id,Marca,Modelo,Precio,Stock,SistemaOperativo,Activo,Estado
+1,Samsung,Galaxy S24 Ultra,1350.00,15,Android,True,Nuevo
+2,Apple,iPhone 15 Pro Max,1450.00,10,iOS,True,Nuevo
+3,Google,Pixel 8 Pro,1099.00,20,Android,True,Nuevo
+4,Xiaomi,14 Ultra,1499.00,5,Android,True,Nuevo
+5,OnePlus,12,949.00,30,Android,True,Nuevo
+6,Nothing,Phone 2,699.00,25,Android,True,Casi nuevo
+7,Samsung,Galaxy S23,550.00,12,Android,True,Usado
+8,Apple,iPhone 13,450.00,8,iOS,True,Usado
+9,Google,Pixel 7a,399.00,40,Android,True,Nuevo
+10,Xiaomi,Redmi Note 13 Pro,350.00,50,Android,True,Nuevo
+11,Motorola,Edge 40 Neo,299.00,15,Android,True,Casi nuevo
+12,Sony,Xperia 1 V,1250.00,3,Android,True,Nuevo
+13,Asus,ROG Phone 8 Pro,1199.00,7,Android,True,Nuevo
+14,Apple,iPhone 11,200.00,4,iOS,True,Deplorable
+15,Samsung,Galaxy A54,320.00,22,Android,True,Nuevo
+16,Poco,X6 Pro,349.00,35,Android,True,Nuevo
+17,Realme,GT 5 Pro,650.00,11,Android,True,Casi nuevo
+18,Huawei,P60 Pro,899.00,6,Android,True,Usado
+19,Apple,iPhone SE 2022,250.00,9,iOS,True,Usado
+20,Samsung,Galaxy Z Fold 5,1600.00,5,Android,True,Casi nuevo
+21,Oppo,Find X5 Pro,450.00,2,Android,True,Deplorable
+22,Nothing,Phone 2a,349.00,60,Android,True,Nuevo
+23,Honor,Magic 6 Pro,1099.00,14,Android,True,Nuevo
+24,Google,Pixel 6,250.00,1,Android,False,Deplorable
+25,Xiaomi,Poco F5,299.00,18,Android,True,Usado

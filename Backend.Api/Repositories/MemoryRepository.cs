@@ -63,7 +63,8 @@ namespace Backend.Api.Repositories
             foreach (var line in lines.Skip(1))
             {
                 var parts = line.Split(',');
-                if (parts.Length >= 7)
+                // Cambiado a 8 para que acepte la nueva columna Estado
+                if (parts.Length >= 8)
                 {
                     _data.Add(new Smartphone
                     {
@@ -73,7 +74,8 @@ namespace Backend.Api.Repositories
                         Precio = decimal.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture),
                         Stock = int.Parse(parts[4]),
                         SistemaOperativo = parts[5],
-                        Activo = bool.Parse(parts[6])
+                        Activo = bool.Parse(parts[6]),
+                        Estado = parts[7] // Aquí mapeamos el estado del CSV
                     });
                 }
             }

@@ -6,7 +6,8 @@
     "Precio": 1350.00,
     "Stock": 15,
     "SistemaOperativo": "Android",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Nuevo"
   },
   {
     "Id": 2,
@@ -15,7 +16,8 @@
     "Precio": 1450.00,
     "Stock": 10,
     "SistemaOperativo": "iOS",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Nuevo"
   },
   {
     "Id": 3,
@@ -24,7 +26,8 @@
     "Precio": 1099.00,
     "Stock": 20,
     "SistemaOperativo": "Android",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Nuevo"
   },
   {
     "Id": 4,
@@ -33,24 +36,217 @@
     "Precio": 1499.00,
     "Stock": 5,
     "SistemaOperativo": "Android",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Nuevo"
   },
   {
     "Id": 5,
     "Marca": "OnePlus",
-    "Modelo": "12",
+    "Modelo": "One Plus 12",
     "Precio": 949.00,
     "Stock": 30,
     "SistemaOperativo": "Android",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Nuevo"
   },
   {
     "Id": 6,
     "Marca": "Nothing",
-    "Modelo": "Phone 2",
+    "Modelo": "Nothing Phone 2",
     "Precio": 699.00,
     "Stock": 25,
     "SistemaOperativo": "Android",
-    "Activo": true
+    "Activo": true,
+    "Estado": "Casi nuevo"
+  },
+  {
+    "Id": 7,
+    "Marca": "Samsung",
+    "Modelo": "Galaxy S23",
+    "Precio": 550.00,
+    "Stock": 12,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Usado"
+  },
+  {
+    "Id": 8,
+    "Marca": "Apple",
+    "Modelo": "iPhone 13",
+    "Precio": 450.00,
+    "Stock": 8,
+    "SistemaOperativo": "iOS",
+    "Activo": true,
+    "Estado": "Usado"
+  },
+  {
+    "Id": 9,
+    "Marca": "Google",
+    "Modelo": "Pixel 7a",
+    "Precio": 399.00,
+    "Stock": 40,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 10,
+    "Marca": "Xiaomi",
+    "Modelo": "Redmi Note 13 Pro",
+    "Precio": 350.00,
+    "Stock": 50,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 11,
+    "Marca": "Motorola",
+    "Modelo": "Motorola Edge 40 Neo",
+    "Precio": 299.00,
+    "Stock": 15,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Casi nuevo"
+  },
+  {
+    "Id": 12,
+    "Marca": "Sony",
+    "Modelo": "Sony Xperia 1 V",
+    "Precio": 1250.00,
+    "Stock": 3,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 13,
+    "Marca": "Asus",
+    "Modelo": "Asus ROG Phone 8 Pro",
+    "Precio": 1199.00,
+    "Stock": 7,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 14,
+    "Marca": "Apple",
+    "Modelo": "iPhone 11",
+    "Precio": 200.00,
+    "Stock": 4,
+    "SistemaOperativo": "iOS",
+    "Activo": true,
+    "Estado": "Deplorable"
+  },
+  {
+    "Id": 15,
+    "Marca": "Samsung",
+    "Modelo": "Galaxy A54",
+    "Precio": 320.00,
+    "Stock": 22,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 16,
+    "Marca": "Poco",
+    "Modelo": "Poco X6 Pro",
+    "Precio": 349.00,
+    "Stock": 35,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 17,
+    "Marca": "Realme",
+    "Modelo": "Realme GT 5 Pro",
+    "Precio": 650.00,
+    "Stock": 11,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Casi nuevo"
+  },
+  {
+    "Id": 18,
+    "Marca": "Huawei",
+    "Modelo": "Huawei P60 Pro",
+    "Precio": 499.00,
+    "Stock": 6,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Usado"
+  },
+  {
+    "Id": 19,
+    "Marca": "Apple",
+    "Modelo": "iPhone SE 2022",
+    "Precio": 250.00,
+    "Stock": 9,
+    "SistemaOperativo": "iOS",
+    "Activo": true,
+    "Estado": "Usado"
+  },
+  {
+    "Id": 20,
+    "Marca": "Samsung",
+    "Modelo": "Galaxy Z Fold 5",
+    "Precio": 1600.00,
+    "Stock": 5,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Casi nuevo"
+  },
+  {
+    "Id": 21,
+    "Marca": "Oppo",
+    "Modelo": "Oppo Find X5 Pro",
+    "Precio": 450.00,
+    "Stock": 2,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Deplorable"
+  },
+  {
+    "Id": 22,
+    "Marca": "Nothing",
+    "Modelo": "Nothing Phone 2a",
+    "Precio": 349.00,
+    "Stock": 60,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 23,
+    "Marca": "Honor",
+    "Modelo": "Honor Magic 6 Pro",
+    "Precio": 1099.00,
+    "Stock": 14,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Nuevo"
+  },
+  {
+    "Id": 24,
+    "Marca": "Google",
+    "Modelo": "Pixel 6",
+    "Precio": 250.00,
+    "Stock": 1,
+    "SistemaOperativo": "Android",
+    "Activo": false,
+    "Estado": "Deplorable"
+  },
+  {
+    "Id": 25,
+    "Marca": "Xiaomi",
+    "Modelo": "Poco F5",
+    "Precio": 299.00,
+    "Stock": 18,
+    "SistemaOperativo": "Android",
+    "Activo": true,
+    "Estado": "Usado"
   }
 ]
