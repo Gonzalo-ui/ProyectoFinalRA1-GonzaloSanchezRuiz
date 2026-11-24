@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using System.Globalization;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -20,9 +21,13 @@ while (true)
 
     Console.WriteLine("1. Iniciar sesión");
     Console.WriteLine("2. Registrar nuevo usuario");
-    Console.WriteLine("3. Ver catálogo de móviles");
-    Console.WriteLine("4. Consultar a la IA (Ollama)");
-    Console.WriteLine("5. Cerrar sesión");
+    Console.WriteLine("3. Ver catálogo de móviles (GET)");
+    Console.WriteLine("4. Crear móvil (POST - Admin)");
+    Console.WriteLine("5. Actualizar móvil (PUT - Admin)");
+    Console.WriteLine("6. Eliminar móvil (DELETE - Admin)");
+    Console.WriteLine("7. Importar dataset Kaggle CSV (Admin)");
+    Console.WriteLine("8. Consultar a la IA (MCP / Ollama)");
+    Console.WriteLine("9. Cerrar sesión");
     Console.WriteLine("0. Salir");
     Console.Write("Elige una opción: ");
 
@@ -54,10 +59,7 @@ while (true)
                     Console.WriteLine($"Error en el login ({(int)res.StatusCode}): Credenciales incorrectas.");
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error de conexión con la API: {ex.Message}");
-            }
+            catch (Exception ex) { Console.WriteLine($"Error de conexión: {ex.Message}"); }
             break;
 
         case "2":
@@ -69,20 +71,11 @@ while (true)
             try
             {
                 var res = await client.PostAsJsonAsync("api/auth/register", new { Usuario = regUser, Password = regPass });
-                if (res.IsSuccessStatusCode)
-                {
-                    Console.WriteLine("Usuario registrado correctamente. Ya puedes iniciar sesión.");
-                }
-                else
-                {
-                    var err = await res.Content.ReadAsStringAsync();
-                    Console.WriteLine($"No se pudo registrar: {err}");
-                }
+                Console.WriteLine(res.IsSuccessStatusCode
+                    ? "Usuario registrado correctamente."
+                    : $"Error: {await res.Content.ReadAsStringAsync()}");
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error de conexión: {ex.Message}");
-            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
             break;
 
         case "3":
@@ -104,18 +97,76 @@ while (true)
                         Console.WriteLine($"#{id} | {marca} {modelo} | {precio}€ | Stock: {stock} | Estado: {estado}");
                     }
                 }
-                else
-                {
-                    Console.WriteLine($"Error al obtener catálogo: {(int)res.StatusCode}");
-                }
+                else Console.WriteLine($"Error: {(int)res.StatusCode}");
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error: {ex.Message}");
-            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
             break;
 
         case "4":
+            if (token == null) { Console.WriteLine("Debes iniciar sesión primero."); break; }
+            try
+            {
+                Console.Write("Marca: "); var marca = Console.ReadLine() ?? "";
+                Console.Write("Modelo: "); var modelo = Console.ReadLine() ?? "";
+                Console.Write("Precio: "); decimal.TryParse(Console.ReadLine()?.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out var precio);
+                Console.Write("Stock: "); int.TryParse(Console.ReadLine(), out var stock);
+                Console.Write("Sistema Operativo (Android/iOS): "); var so = Console.ReadLine() ?? "Android";
+                Console.Write("Estado (Nuevo/Casi nuevo/Usado/Deplorable): "); var estado = Console.ReadLine() ?? "Nuevo";
+
+                var nuevo = new { Marca = marca, Modelo = modelo, Precio = precio, Stock = stock, SistemaOperativo = so, Activo = true, Estado = estado };
+                var res = await client.PostAsJsonAsync("api/smartphones", nuevo);
+                Console.WriteLine(res.IsSuccessStatusCode ? "Móvil creado correctamente." : $"Error ({(int)res.StatusCode}): ¿Tienes rol Admin?");
+            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
+            break;
+
+        case "5":
+            if (token == null) { Console.WriteLine("Debes iniciar sesión primero."); break; }
+            try
+            {
+                Console.Write("ID del móvil a actualizar: ");
+                if (!int.TryParse(Console.ReadLine(), out var id)) { Console.WriteLine("ID inválido."); break; }
+
+                Console.Write("Nueva Marca: "); var marca = Console.ReadLine() ?? "";
+                Console.Write("Nuevo Modelo: "); var modelo = Console.ReadLine() ?? "";
+                Console.Write("Nuevo Precio: "); decimal.TryParse(Console.ReadLine()?.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out var precio);
+                Console.Write("Nuevo Stock: "); int.TryParse(Console.ReadLine(), out var stock);
+                Console.Write("Sistema Operativo: "); var so = Console.ReadLine() ?? "Android";
+                Console.Write("Estado: "); var estado = Console.ReadLine() ?? "Nuevo";
+
+                var editado = new { Id = id, Marca = marca, Modelo = modelo, Precio = precio, Stock = stock, SistemaOperativo = so, Activo = true, Estado = estado };
+                var res = await client.PutAsJsonAsync($"api/smartphones/{id}", editado);
+                Console.WriteLine(res.IsSuccessStatusCode ? "Móvil actualizado correctamente." : $"Error ({(int)res.StatusCode}): ¿Tienes rol Admin?");
+            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
+            break;
+
+        case "6":
+            if (token == null) { Console.WriteLine("Debes iniciar sesión primero."); break; }
+            try
+            {
+                Console.Write("ID del móvil a eliminar: ");
+                if (!int.TryParse(Console.ReadLine(), out var id)) { Console.WriteLine("ID inválido."); break; }
+
+                var res = await client.DeleteAsync($"api/smartphones/{id}");
+                Console.WriteLine(res.IsSuccessStatusCode ? "Móvil eliminado." : $"Error ({(int)res.StatusCode}): ¿Tienes rol Admin?");
+            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
+            break;
+
+        case "7":
+            if (token == null) { Console.WriteLine("Debes iniciar sesión primero."); break; }
+            try
+            {
+                var res = await client.PostAsync("api/smartphones/import", null);
+                Console.WriteLine(res.IsSuccessStatusCode
+                    ? "Dataset Kaggle importado correctamente."
+                    : $"Error ({(int)res.StatusCode}): {await res.Content.ReadAsStringAsync()}");
+            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
+            break;
+
+        case "8":
             if (token == null) { Console.WriteLine("Debes iniciar sesión primero."); break; }
             Console.Write("Pregunta para la IA: ");
             var pregunta = Console.ReadLine() ?? "";
@@ -129,18 +180,12 @@ while (true)
                     var data = await res.Content.ReadFromJsonAsync<JsonElement>();
                     Console.WriteLine("\nRespuesta de la IA:\n" + data.GetProperty("respuesta").GetString());
                 }
-                else
-                {
-                    Console.WriteLine($"Error de la IA: {(int)res.StatusCode}");
-                }
+                else Console.WriteLine($"Error de la IA: {(int)res.StatusCode}");
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error: {ex.Message}");
-            }
+            catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
             break;
 
-        case "5":
+        case "9":
             token = null;
             currentUser = null;
             currentRole = null;

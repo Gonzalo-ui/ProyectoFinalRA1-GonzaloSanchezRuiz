@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using Backend.Api;
+using Backend.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,7 +52,24 @@ builder.Services.AddSwaggerGen(c =>
     }});
 });
 
-builder.Services.AddSingleton<IDataRepository<Smartphone>, MemoryRepository>();
+// Patrón Options
+builder.Services.Configure<AppConfigOptions>(builder.Configuration.GetSection("AppConfig"));
+var appConfig = builder.Configuration.GetSection("AppConfig").Get<AppConfigOptions>() ?? new AppConfigOptions();
+
+// Registrar DbContext (MySQL)
+var connString = builder.Configuration.GetConnectionString("MySqlConnection") ?? "";
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(connString, new MySqlServerVersion(new Version(8, 0, 36))));
+
+// Principio Open/Closed: elegimos implementación sin tocar los controladores
+if (appConfig.PersistenceMode.Equals("MySQL", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddScoped<IDataRepository<Smartphone>, EfRepository>();
+}
+else
+{
+    builder.Services.AddSingleton<IDataRepository<Smartphone>, DataSetRepository>();
+}
 
 var app = builder.Build();
 
@@ -64,4 +84,3 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.Run("http://localhost:5000");
-app.Run();

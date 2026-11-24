@@ -42,7 +42,7 @@
   {
     "Id": 5,
     "Marca": "OnePlus",
-    "Modelo": "One Plus 12",
+    "Modelo": "12",
     "Precio": 949.00,
     "Stock": 30,
     "SistemaOperativo": "Android",
@@ -52,7 +52,7 @@
   {
     "Id": 6,
     "Marca": "Nothing",
-    "Modelo": "Nothing Phone 2",
+    "Modelo": "Phone 2",
     "Precio": 699.00,
     "Stock": 25,
     "SistemaOperativo": "Android",
@@ -102,17 +102,17 @@
   {
     "Id": 11,
     "Marca": "Motorola",
-    "Modelo": "Motorola Edge 40 Neo",
+    "Modelo": "Edge 40 Neo",
     "Precio": 299.00,
     "Stock": 15,
     "SistemaOperativo": "Android",
     "Activo": true,
-    "Estado": "Usado"
+    "Estado": "Casi nuevo"
   },
   {
     "Id": 12,
     "Marca": "Sony",
-    "Modelo": "Sony Xperia 1 V",
+    "Modelo": "Xperia 1 V",
     "Precio": 1250.00,
     "Stock": 3,
     "SistemaOperativo": "Android",
@@ -122,7 +122,7 @@
   {
     "Id": 13,
     "Marca": "Asus",
-    "Modelo": "Asus ROG Phone 8 Pro",
+    "Modelo": "ROG Phone 8 Pro",
     "Precio": 1199.00,
     "Stock": 7,
     "SistemaOperativo": "Android",
@@ -152,7 +152,7 @@
   {
     "Id": 16,
     "Marca": "Poco",
-    "Modelo": "Poco X6 Pro",
+    "Modelo": "X6 Pro",
     "Precio": 349.00,
     "Stock": 35,
     "SistemaOperativo": "Android",
@@ -162,7 +162,7 @@
   {
     "Id": 17,
     "Marca": "Realme",
-    "Modelo": "Realme GT 5 Pro",
+    "Modelo": "GT 5 Pro",
     "Precio": 650.00,
     "Stock": 11,
     "SistemaOperativo": "Android",
@@ -172,8 +172,8 @@
   {
     "Id": 18,
     "Marca": "Huawei",
-    "Modelo": "Huawei P60 Pro",
-    "Precio": 499.00,
+    "Modelo": "P60 Pro",
+    "Precio": 899.00,
     "Stock": 6,
     "SistemaOperativo": "Android",
     "Activo": true,
@@ -202,7 +202,7 @@
   {
     "Id": 21,
     "Marca": "Oppo",
-    "Modelo": "Oppo Find X5 Pro",
+    "Modelo": "Find X5 Pro",
     "Precio": 450.00,
     "Stock": 2,
     "SistemaOperativo": "Android",
@@ -212,7 +212,7 @@
   {
     "Id": 22,
     "Marca": "Nothing",
-    "Modelo": "Nothing Phone 2a",
+    "Modelo": "Phone 2a",
     "Precio": 349.00,
     "Stock": 60,
     "SistemaOperativo": "Android",
@@ -222,7 +222,7 @@
   {
     "Id": 23,
     "Marca": "Honor",
-    "Modelo": "Honor Magic 6 Pro",
+    "Modelo": "Magic 6 Pro",
     "Precio": 1099.00,
     "Stock": 14,
     "SistemaOperativo": "Android",
@@ -248,25 +248,5 @@
     "SistemaOperativo": "Android",
     "Activo": true,
     "Estado": "Usado"
-  },
-  {
-    "Id": 26,
-    "Marca": "Apple",
-    "Modelo": "iphone XR",
-    "Precio": 250.00,
-    "Stock": 2,
-    "SistemaOperativo": "iOS",
-    "Activo": true,
-    "Estado": "Usado"
-  },
-  {
-    "Id": 27,
-    "Marca": "Apple",
-    "Modelo": "iPhone 18 pro",
-    "Precio": 1800.00,
-    "Stock": 43,
-    "SistemaOperativo": "iOS",
-    "Activo": true,
-    "Estado": "Nuevo"
   }
 ]
