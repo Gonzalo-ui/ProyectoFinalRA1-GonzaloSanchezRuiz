@@ -6,7 +6,7 @@ namespace Backend.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize] //candado
+    [Authorize]
     public class SmartphonesController : ControllerBase
     {
         private readonly IDataRepository<Smartphone> _repository;
@@ -28,6 +28,7 @@ namespace Backend.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(Smartphone smartphone)
         {
             await _repository.AddAsync(smartphone);
@@ -35,6 +36,7 @@ namespace Backend.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, Smartphone smartphone)
         {
             if (id != smartphone.Id) return BadRequest();
@@ -43,6 +45,7 @@ namespace Backend.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             await _repository.DeleteAsync(id);
@@ -50,6 +53,7 @@ namespace Backend.Api.Controllers
         }
 
         [HttpPost("import")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ImportKaggle()
         {
             await _repository.ImportFromCsvAsync("Data/smartphones.csv");

@@ -107,7 +107,7 @@
     "Stock": 15,
     "SistemaOperativo": "Android",
     "Activo": true,
-    "Estado": "Casi nuevo"
+    "Estado": "Usado"
   },
   {
     "Id": 12,
@@ -248,5 +248,25 @@
     "SistemaOperativo": "Android",
     "Activo": true,
     "Estado": "Usado"
+  },
+  {
+    "Id": 26,
+    "Marca": "Apple",
+    "Modelo": "iphone XR",
+    "Precio": 250.00,
+    "Stock": 2,
+    "SistemaOperativo": "iOS",
+    "Activo": true,
+    "Estado": "Usado"
+  },
+  {
+    "Id": 27,
+    "Marca": "Apple",
+    "Modelo": "iPhone 18 pro",
+    "Precio": 1800.00,
+    "Stock": 43,
+    "SistemaOperativo": "iOS",
+    "Activo": true,
+    "Estado": "Nuevo"
   }
 ]
