@@ -30,8 +30,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// AQUÍ ESTÁ EL CABLE NUEVO QUE CONECTA CON OLLAMA:
+// conectar con ollama:
 builder.Services.AddHttpClient<OllamaService>();
+builder.Services.AddScoped<McpClientService>();
 
 builder.Services.AddSwaggerGen(c =>
 {

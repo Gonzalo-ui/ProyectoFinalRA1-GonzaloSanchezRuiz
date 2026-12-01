@@ -145,6 +145,7 @@ namespace Backend.Wpf
                     TxtStatus.Foreground = System.Windows.Media.Brushes.LightGreen;
                     TxtAuthMessage.Text = $">> ¡Sesión iniciada como '{user}' (Rol: {_role})!";
 
+                    await LoadConfigAsync();
                     if (isAdmin)
                         await LoadUsersAsync();
                 }
@@ -179,6 +180,7 @@ namespace Backend.Wpf
             TxtStatus.Text = " ● Desconectado";
             TxtStatus.Foreground = System.Windows.Media.Brushes.LightCoral;
             TxtAuthMessage.Text = ">> Sesión cerrada correctamente.";
+            TxtActiveConfig.Text = "Inicia sesión para consultar el modo de persistencia y enrutamiento activos.";
             ShowConsoleView(">> Sesión cerrada. Inicia sesión para acceder al catálogo y la IA.");
         }
 
@@ -371,7 +373,7 @@ namespace Backend.Wpf
             try
             {
                 string pregunta = TxtPrompt.Text;
-                ShowConsoleView($">> Consultando con Ollama: \"{pregunta}\"...\n>> Esperando respuesta...");
+                ShowConsoleView($">> Consultando vía MCP: \"{pregunta}\"...\n>> Esperando respuesta...");
 
                 var response = await client.PostAsJsonAsync("api/ai/ask", new { Pregunta = pregunta });
 
@@ -379,7 +381,7 @@ namespace Backend.Wpf
                 {
                     var result = await response.Content.ReadFromJsonAsync<JsonElement>();
                     string respuestaAi = result.TryGetProperty("respuesta", out var resProp) ? resProp.GetString() ?? "" : "Sin respuesta.";
-                    ShowConsoleView($">> Respuesta de la IA:\n\n{respuestaAi}");
+                    ShowConsoleView($">> Respuesta:\n\n{respuestaAi}");
                 }
                 else
                 {
@@ -390,6 +392,68 @@ namespace Backend.Wpf
             catch (Exception ex)
             {
                 ShowConsoleView($">> Excepción al conectar con la IA:\n{ex.Message}");
+            }
+        }
+
+        // --- PESTAÑA CONFIGURACIÓN E IMPORTACIÓN ---
+
+        private async void BtnLoadConfig_Click(object sender, RoutedEventArgs e)
+        {
+            await LoadConfigAsync();
+        }
+
+        private async Task LoadConfigAsync()
+        {
+            if (string.IsNullOrEmpty(_token)) return;
+            try
+            {
+                var response = await client.GetAsync("api/smartphones/config");
+                if (response.IsSuccessStatusCode)
+                {
+                    var cfg = await response.Content.ReadFromJsonAsync<JsonElement>();
+                    string persistence = cfg.TryGetProperty("persistenceMode", out var p) ? p.GetString() ?? "DataSet" : "DataSet";
+                    string router = cfg.TryGetProperty("routerMode", out var r) ? r.GetString() ?? "Rules" : "Rules";
+                    TxtActiveConfig.Text = $"• Persistencia activa: {persistence}   |   • Enrutador MCP activo: {router}";
+                }
+            }
+            catch (Exception ex)
+            {
+                TxtActiveConfig.Text = $"Error consultando configuración: {ex.Message}";
+            }
+        }
+
+        private async void BtnImportDataSet_Click(object sender, RoutedEventArgs e) => await RunImportAsync("dataset");
+        private async void BtnImportMySql_Click(object sender, RoutedEventArgs e) => await RunImportAsync("mysql");
+        private async void BtnImportAll_Click(object sender, RoutedEventArgs e) => await RunImportAsync("all");
+
+        private async Task RunImportAsync(string target)
+        {
+            if (string.IsNullOrEmpty(_token))
+            {
+                MessageBox.Show("Debes iniciar sesión como Admin primero.", "Aviso", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                TxtConfigLog.Text = $">> Ejecutando importación CSV hacia '{target.ToUpper()}'...";
+                var response = await client.PostAsync($"api/smartphones/import/{target}", null);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var res = await response.Content.ReadFromJsonAsync<JsonElement>();
+                    string msg = res.TryGetProperty("message", out var m) ? m.GetString() ?? "Importado." : "Importado.";
+                    TxtConfigLog.Text = $">> [OK] {msg}";
+                }
+                else
+                {
+                    string err = await response.Content.ReadAsStringAsync();
+                    TxtConfigLog.Text = $">> [ERROR {(int)response.StatusCode}] {err}";
+                }
+            }
+            catch (Exception ex)
+            {
+                TxtConfigLog.Text = $">> [EXCEPCIÓN] {ex.Message}";
             }
         }
     }

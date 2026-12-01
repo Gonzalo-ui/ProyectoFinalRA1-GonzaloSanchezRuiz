@@ -1,44 +1,31 @@
-﻿using Backend.Core;
-using Backend.Api.Services;
+﻿using Backend.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Text.Json;
 
 namespace Backend.Api.Controllers
 {
+    public class AiQuestionRequest
+    {
+        public string Pregunta { get; set; } = string.Empty;
+    }
+
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize] // Pide el candado JWT
+    [Authorize]
     public class AiController : ControllerBase
     {
-        private readonly IDataRepository<Smartphone> _repository;
-        private readonly OllamaService _aiService;
+        private readonly McpClientService _mcpClient;
 
-        public AiController(IDataRepository<Smartphone> repository, OllamaService aiService)
+        public AiController(McpClientService mcpClient)
         {
-            _repository = repository;
-            _aiService = aiService;
-        }
-
-        public class PreguntaRequest
-        {
-            public string Pregunta { get; set; } = string.Empty;
+            _mcpClient = mcpClient;
         }
 
         [HttpPost("ask")]
-        public async Task<IActionResult> Ask([FromBody] PreguntaRequest request)
+        public async Task<IActionResult> Ask([FromBody] AiQuestionRequest request)
         {
-            // Coge los móviles de tu memoria
-            var catalogo = await _repository.GetAllAsync();
-            var catalogoTexto = JsonSerializer.Serialize(catalogo);
-
-            // Crea la orden estricta para la IA
-            var promptFinal = $"Eres un asistente de una tienda de móviles. Responde a esta pregunta basándote SOLO en este catálogo de datos: {catalogoTexto}. Pregunta del usuario: {request.Pregunta}";
-
-            // Se lo manda a Ollama y espera respuesta
-            var respuesta = await _aiService.AskAsync(promptFinal);
-
-            return Ok(new { respuesta = respuesta });
+            var answer = await _mcpClient.ProcessQueryAsync(request.Pregunta);
+            return Ok(new { respuesta = answer });
         }
     }
 }

@@ -1,0 +1,275 @@
+<?xml version="1.0" standalone="yes"?>
+<SmartphonesDB>
+  <xs:schema id="SmartphonesDB" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="SmartphonesDB" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Smartphones">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Id" type="xs:int" minOccurs="0" />
+                <xs:element name="Marca" type="xs:string" minOccurs="0" />
+                <xs:element name="Modelo" type="xs:string" minOccurs="0" />
+                <xs:element name="Precio" type="xs:decimal" minOccurs="0" />
+                <xs:element name="Stock" type="xs:int" minOccurs="0" />
+                <xs:element name="SistemaOperativo" type="xs:string" minOccurs="0" />
+                <xs:element name="Activo" type="xs:boolean" minOccurs="0" />
+                <xs:element name="Estado" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <Smartphones>
+    <Id>1</Id>
+    <Marca>Samsung</Marca>
+    <Modelo>Galaxy S24 Ultra</Modelo>
+    <Precio>1350.00</Precio>
+    <Stock>15</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>2</Id>
+    <Marca>Apple</Marca>
+    <Modelo>iPhone 15 Pro Max</Modelo>
+    <Precio>1450.00</Precio>
+    <Stock>10</Stock>
+    <SistemaOperativo>iOS</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>3</Id>
+    <Marca>Google</Marca>
+    <Modelo>Pixel 8 Pro</Modelo>
+    <Precio>1099.00</Precio>
+    <Stock>20</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>4</Id>
+    <Marca>Xiaomi</Marca>
+    <Modelo>14 Ultra</Modelo>
+    <Precio>1499.00</Precio>
+    <Stock>5</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>5</Id>
+    <Marca>OnePlus</Marca>
+    <Modelo>12</Modelo>
+    <Precio>949.00</Precio>
+    <Stock>30</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>6</Id>
+    <Marca>Nothing</Marca>
+    <Modelo>Phone 2</Modelo>
+    <Precio>699.00</Precio>
+    <Stock>25</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Casi nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>7</Id>
+    <Marca>Samsung</Marca>
+    <Modelo>Galaxy S23</Modelo>
+    <Precio>550.00</Precio>
+    <Stock>12</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Usado</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>8</Id>
+    <Marca>Apple</Marca>
+    <Modelo>iPhone 13</Modelo>
+    <Precio>450.00</Precio>
+    <Stock>8</Stock>
+    <SistemaOperativo>iOS</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Usado</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>9</Id>
+    <Marca>Google</Marca>
+    <Modelo>Pixel 7a</Modelo>
+    <Precio>399.00</Precio>
+    <Stock>40</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>10</Id>
+    <Marca>Xiaomi</Marca>
+    <Modelo>Redmi Note 13 Pro</Modelo>
+    <Precio>350.00</Precio>
+    <Stock>50</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>11</Id>
+    <Marca>Motorola</Marca>
+    <Modelo>Edge 40 Neo</Modelo>
+    <Precio>299.00</Precio>
+    <Stock>15</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Casi nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>12</Id>
+    <Marca>Sony</Marca>
+    <Modelo>Xperia 1 V</Modelo>
+    <Precio>1250.00</Precio>
+    <Stock>3</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>13</Id>
+    <Marca>Asus</Marca>
+    <Modelo>ROG Phone 8 Pro</Modelo>
+    <Precio>1199.00</Precio>
+    <Stock>7</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>14</Id>
+    <Marca>Apple</Marca>
+    <Modelo>iPhone 11</Modelo>
+    <Precio>200.00</Precio>
+    <Stock>4</Stock>
+    <SistemaOperativo>iOS</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Deplorable</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>15</Id>
+    <Marca>Samsung</Marca>
+    <Modelo>Galaxy A54</Modelo>
+    <Precio>320.00</Precio>
+    <Stock>22</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>16</Id>
+    <Marca>Poco</Marca>
+    <Modelo>X6 Pro</Modelo>
+    <Precio>349.00</Precio>
+    <Stock>35</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>17</Id>
+    <Marca>Realme</Marca>
+    <Modelo>GT 5 Pro</Modelo>
+    <Precio>650.00</Precio>
+    <Stock>11</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Casi nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>18</Id>
+    <Marca>Huawei</Marca>
+    <Modelo>P60 Pro</Modelo>
+    <Precio>899.00</Precio>
+    <Stock>6</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Usado</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>19</Id>
+    <Marca>Apple</Marca>
+    <Modelo>iPhone SE 2022</Modelo>
+    <Precio>250.00</Precio>
+    <Stock>9</Stock>
+    <SistemaOperativo>iOS</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Usado</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>20</Id>
+    <Marca>Samsung</Marca>
+    <Modelo>Galaxy Z Fold 5</Modelo>
+    <Precio>1600.00</Precio>
+    <Stock>5</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Casi nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>21</Id>
+    <Marca>Oppo</Marca>
+    <Modelo>Find X5 Pro</Modelo>
+    <Precio>450.00</Precio>
+    <Stock>2</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Deplorable</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>22</Id>
+    <Marca>Nothing</Marca>
+    <Modelo>Phone 2a</Modelo>
+    <Precio>349.00</Precio>
+    <Stock>60</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>23</Id>
+    <Marca>Honor</Marca>
+    <Modelo>Magic 6 Pro</Modelo>
+    <Precio>1099.00</Precio>
+    <Stock>14</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Nuevo</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>24</Id>
+    <Marca>Google</Marca>
+    <Modelo>Pixel 6</Modelo>
+    <Precio>250.00</Precio>
+    <Stock>1</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>false</Activo>
+    <Estado>Deplorable</Estado>
+  </Smartphones>
+  <Smartphones>
+    <Id>25</Id>
+    <Marca>Xiaomi</Marca>
+    <Modelo>Poco F5</Modelo>
+    <Precio>299.00</Precio>
+    <Stock>18</Stock>
+    <SistemaOperativo>Android</SistemaOperativo>
+    <Activo>true</Activo>
+    <Estado>Usado</Estado>
+  </Smartphones>
+</SmartphonesDB>

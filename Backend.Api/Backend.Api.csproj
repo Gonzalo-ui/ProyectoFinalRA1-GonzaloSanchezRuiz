@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Backend.Core\Backend.Core.csproj" />
+    <ProjectReference Include="..\Backend.McpServer\Backend.McpServer.csproj" />
   </ItemGroup>
 
   <ItemGroup>

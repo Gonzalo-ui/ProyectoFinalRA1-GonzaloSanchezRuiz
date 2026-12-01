@@ -45,7 +45,8 @@ namespace Backend.Api.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<decimal>("Precio")
-                        .HasColumnType("decimal(65,30)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("SistemaOperativo")
                         .IsRequired()

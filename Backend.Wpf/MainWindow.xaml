@@ -173,6 +173,48 @@
                 </Grid>
             </TabItem>
 
+            <!-- PESTAÑA 3: CONFIGURACIÓN E IMPORTACIÓN KAGGLE -->
+            <TabItem Header="⚙️ Configuración" FontSize="13" FontWeight="SemiBold" Padding="12,6">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Estado de configuración (Patrón Options) -->
+                    <Border Grid.Row="0" Background="#313244" CornerRadius="8" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock Text="🛠️ Configuración Activa del Backend (appsettings.json / Options)" FontSize="15" FontWeight="Bold" Foreground="#CDD6F4" VerticalAlignment="Center"/>
+                                <Button Content="🔄 Consultar Config" Width="135" Height="30" HorizontalAlignment="Right" Click="BtnLoadConfig_Click" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" Cursor="Hand"/>
+                            </DockPanel>
+                            <TextBlock x:Name="TxtActiveConfig" Text="Inicia sesión para consultar el modo de persistencia y enrutamiento activos." Foreground="#A6ADC8" FontSize="13"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Importación del Dataset de Kaggle -->
+                    <Border Grid.Row="1" Background="#313244" CornerRadius="8" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="📥 Importación y Migración de Dataset Kaggle (Data/smartphones.csv)" FontSize="15" FontWeight="Bold" Foreground="#FAB387" Margin="0,0,0,6"/>
+                            <TextBlock Text="Requiere sesión de Administrador. Permite poblar tanto la base de datos desconectada (DataSet) como MySQL (Entity Framework)." Foreground="#BAC2DE" FontSize="12" Margin="0,0,0,14"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="💾 Importar a Memoria (DataSet)" Width="210" Height="36" Click="BtnImportDataSet_Click" Background="#A6E3A1" Foreground="#11111B" FontWeight="Bold" Cursor="Hand" Margin="0,0,10,0"/>
+                                <Button Content="🗄️ Migrar a MySQL (EF Core)" Width="200" Height="36" Click="BtnImportMySql_Click" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" Cursor="Hand" Margin="0,0,10,0"/>
+                                <Button Content="⚡ Importar a Ambos" Width="160" Height="36" Click="BtnImportAll_Click" Background="#CBA6F7" Foreground="#11111B" FontWeight="Bold" Cursor="Hand"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Log de Configuración e Importación -->
+                    <Border Grid.Row="2" Background="#11111B" CornerRadius="8" Padding="8" BorderBrush="#313244" BorderThickness="1">
+                        <TextBox x:Name="TxtConfigLog" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True"
+                                 Text=">> Listo para importar datos desde Data/smartphones.csv."
+                                 Background="Transparent" Foreground="#A6E3A1" FontFamily="Consolas" FontSize="13" Padding="8" BorderBrush="{x:Null}"/>
+                    </Border>
+                </Grid>
+            </TabItem>
+
         </TabControl>
     </Grid>
 </Window>
