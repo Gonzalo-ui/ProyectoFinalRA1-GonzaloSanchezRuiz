@@ -11,8 +11,6 @@ namespace Backend.Core
         public int Stock { get; set; }
         public string SistemaOperativo { get; set; } = string.Empty;
         public bool Activo { get; set; }
-
-        // El parámetro extra que acabamos de añadir en el CSV
         public string Estado { get; set; } = string.Empty;
     }
 }
